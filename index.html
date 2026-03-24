@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flame & Coal | Primal Grill & Banquet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --gold: #c5a059;
+        --charcoal: #121212;
+        --smoke: #1a1a1a;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--charcoal);
+        color: white;
+        scroll-behavior: smooth;
+      }
+      .font-serif {
+        font-family: 'Playfair Display', serif;
+      }
+      .text-gold { color: var(--gold); }
+      .bg-gold { background-color: var(--gold); }
+      .border-gold { border-color: var(--gold); }
+      
+      .page-section {
+        display: none;
+      }
+      .page-section.active {
+        display: block;
+      }
+      
+      .nav-link.active {
+        color: var(--gold);
+      }
+      
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: var(--charcoal); }
+      ::-webkit-scrollbar-thumb { background: var(--smoke); border: 2px solid var(--charcoal); border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6">
+      <div class="container mx-auto px-6 flex justify-between items-center">
+        <a href="#" onclick="navigateTo('home')" class="text-2xl md:text-3xl font-serif font-bold tracking-tighter flex items-center gap-2">
+          <span class="text-gold">FLAME</span>
+          <span class="text-white/40">|</span>
+          <span>COAL</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="#" onclick="navigateTo('home')" class="nav-link text-sm uppercase tracking-[0.2em] font-medium transition-colors hover:text-gold active">Home</a>
+          <a href="#" onclick="navigateTo('menu')" class="nav-link text-sm uppercase tracking-[0.2em] font-medium transition-colors hover:text-gold">Menu</a>
+          <a href="#" onclick="navigateTo('banquet')" class="nav-link text-sm uppercase tracking-[0.2em] font-medium transition-colors hover:text-gold">Banquet</a>
+          <a href="#" onclick="navigateTo('catering')" class="nav-link text-sm uppercase tracking-[0.2em] font-medium transition-colors hover:text-gold">Catering</a>
+          <a href="#" onclick="navigateTo('gallery')" class="nav-link text-sm uppercase tracking-[0.2em] font-medium transition-colors hover:text-gold">Gallery</a>
+          <a href="#" onclick="navigateTo('about')" class="nav-link text-sm uppercase tracking-[0.2em] font-medium transition-colors hover:text-gold">About</a>
+          <a href="#" onclick="navigateTo('contact')" class="nav-link text-sm uppercase tracking-[0.2em] font-medium transition-colors hover:text-gold">Contact</a>
+          <a href="#" onclick="navigateTo('booking')" class="bg-gold hover:bg-white text-black px-6 py-2.5 text-xs uppercase tracking-widest font-bold transition-all">Book Now</a>
+        </nav>
+
+        <button id="mobile-toggle" class="lg:hidden text-white p-2">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black z-[60] hidden flex-col p-8 gap-6 pt-24">
+      <button id="mobile-close" class="absolute top-6 right-6 text-white">
+        <i data-lucide="x"></i>
+      </button>
+      <a href="#" onclick="navigateTo('home')" class="text-3xl font-serif border-b border-white/10 pb-4">Home</a>
+      <a href="#" onclick="navigateTo('menu')" class="text-3xl font-serif border-b border-white/10 pb-4">Menu</a>
+      <a href="#" onclick="navigateTo('banquet')" class="text-3xl font-serif border-b border-white/10 pb-4">Banquet</a>
+      <a href="#" onclick="navigateTo('catering')" class="text-3xl font-serif border-b border-white/10 pb-4">Catering</a>
+      <a href="#" onclick="navigateTo('gallery')" class="text-3xl font-serif border-b border-white/10 pb-4">Gallery</a>
+      <a href="#" onclick="navigateTo('about')" class="text-3xl font-serif border-b border-white/10 pb-4">About</a>
+      <a href="#" onclick="navigateTo('contact')" class="text-3xl font-serif border-b border-white/10 pb-4">Contact</a>
+      <a href="#" onclick="navigateTo('booking')" class="mt-4 bg-gold text-black text-center py-4 text-sm uppercase tracking-widest font-bold">Online Booking</a>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Home Section -->
+      <section id="home" class="page-section active">
+        <!-- Hero -->
+        <div class="relative h-screen flex items-center justify-center overflow-hidden">
+          <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover opacity-60" alt="Hero">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-[#121212]"></div>
+          </div>
+          <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="reveal active space-y-6">
+              <span class="text-gold uppercase tracking-[0.4em] text-sm font-bold">The Art of Primal Cooking</span>
+              <h1 class="text-6xl md:text-8xl lg:text-9xl font-serif leading-tight tracking-tighter">FLAME<span class="text-gold">&</span>COAL</h1>
+              <p class="text-xl md:text-2xl text-white/70 max-w-2xl mx-auto font-light leading-relaxed">Experience the deep, smoky flavors of traditional charcoal grilling in a space of refined elegance.</p>
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-6 pt-8">
+                <a href="#" onclick="navigateTo('booking')" class="bg-gold text-black px-10 py-4 text-sm uppercase tracking-widest font-bold hover:bg-white transition-all w-full sm:w-auto">Reserve a Table</a>
+                <a href="#" onclick="navigateTo('menu')" class="border border-white/20 hover:border-gold hover:text-gold px-10 py-4 text-sm uppercase tracking-widest font-bold transition-all w-full sm:w-auto">View Menu</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intro -->
+        <div class="py-24 bg-[#121212]">
+          <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div class="reveal space-y-8">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-serif leading-tight">Where Tradition <br><span class="text-gold italic">Meets the Flame</span></h2>
+                <p class="text-white/60 text-lg leading-relaxed">At Flame & Coal, we believe that the best flavors come from the simplest elements: fire, wood, and time. Our master grillers use only premium hardwoods to create the perfect bed of coals.</p>
+                <div class="grid grid-cols-2 gap-8 pt-4">
+                  <div class="space-y-2">
+                    <h4 class="text-3xl font-serif text-gold">15+</h4>
+                    <p class="text-xs uppercase tracking-widest text-white/40">Years of Mastery</p>
+                  </div>
+                  <div class="space-y-2">
+                    <h4 class="text-3xl font-serif text-gold">100%</h4>
+                    <p class="text-xs uppercase tracking-widest text-white/40">Natural Charcoal</p>
+                  </div>
+                </div>
+                <a href="#" onclick="navigateTo('about')" class="inline-flex items-center gap-2 text-gold uppercase tracking-widest text-sm font-bold hover:gap-4 transition-all">Learn Our Story <i data-lucide="chevron-right"></i></a>
+              </div>
+              <div class="reveal relative aspect-[4/5] rounded-2xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover" alt="Chef">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Section -->
+      <section id="menu" class="page-section py-32 bg-[#1a1a1a]">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16 space-y-6 reveal">
+            <span class="text-gold uppercase tracking-[0.4em] text-sm font-bold">The Menu</span>
+            <h1 class="text-5xl md:text-7xl font-serif">Culinary Excellence</h1>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 max-w-5xl mx-auto reveal">
+            <div class="group border-b border-white/5 pb-4">
+              <div class="flex justify-between items-baseline mb-2">
+                <h3 class="text-2xl font-serif group-hover:text-gold transition-colors">Wagyu Ribeye</h3>
+                <span class="text-gold font-bold">$120</span>
+              </div>
+              <p class="text-white/40 text-sm">Grade A5 Wagyu, salt-aged for 28 days, finished over oak coals.</p>
+            </div>
+            <div class="group border-b border-white/5 pb-4">
+              <div class="flex justify-between items-baseline mb-2">
+                <h3 class="text-2xl font-serif group-hover:text-gold transition-colors">Smoked Octopus</h3>
+                <span class="text-gold font-bold">$38</span>
+              </div>
+              <p class="text-white/40 text-sm">Tender Mediterranean octopus with chorizo oil and lemon zest.</p>
+            </div>
+            <div class="group border-b border-white/5 pb-4">
+              <div class="flex justify-between items-baseline mb-2">
+                <h3 class="text-2xl font-serif group-hover:text-gold transition-colors">Charred Asparagus</h3>
+                <span class="text-gold font-bold">$18</span>
+              </div>
+              <p class="text-white/40 text-sm">Seasonal greens with truffle butter and parmesan shavings.</p>
+            </div>
+            <div class="group border-b border-white/5 pb-4">
+              <div class="flex justify-between items-baseline mb-2">
+                <h3 class="text-2xl font-serif group-hover:text-gold transition-colors">Grilled Branzino</h3>
+                <span class="text-gold font-bold">$42</span>
+              </div>
+              <p class="text-white/40 text-sm">Whole fish stuffed with herbs and grilled over lemon wood.</p>
+            </div>
+          </div>
+          <div class="text-center mt-16 reveal">
+            <a href="#" onclick="navigateTo('booking')" class="bg-gold text-black px-10 py-4 text-sm uppercase tracking-widest font-bold hover:bg-white transition-all">Book Your Experience</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Banquet Section -->
+      <section id="banquet" class="page-section py-32 bg-[#121212]">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16 space-y-6 reveal">
+            <span class="text-gold uppercase tracking-[0.4em] text-sm font-bold">Events</span>
+            <h1 class="text-5xl md:text-7xl font-serif">Banquet Facility</h1>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
+            <div class="space-y-6">
+              <h2 class="text-4xl font-serif">The Grand Hearth</h2>
+              <p class="text-white/60 text-lg leading-relaxed">Our flagship ballroom featuring a massive stone fireplace and panoramic views. Perfect for up to 150 guests.</p>
+              <a href="#" onclick="navigateTo('contact')" class="inline-block bg-gold text-black px-8 py-3 text-xs uppercase tracking-widest font-bold hover:bg-white transition-all">Inquire Now</a>
+            </div>
+            <div class="rounded-3xl overflow-hidden aspect-video">
+              <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover" alt="Banquet">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catering Section -->
+      <section id="catering" class="page-section py-32 bg-[#1a1a1a]">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16 space-y-6 reveal">
+            <span class="text-gold uppercase tracking-[0.4em] text-sm font-bold">Off-Site</span>
+            <h1 class="text-5xl md:text-7xl font-serif">Catering Services</h1>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+            <div class="p-8 bg-[#121212] rounded-3xl text-center space-y-4">
+              <i data-lucide="chef-hat" class="mx-auto text-gold w-10 h-10"></i>
+              <h3 class="text-xl font-serif">Full Service</h3>
+              <p class="text-white/40 text-sm">Our chefs and servers handle everything from setup to cleanup.</p>
+            </div>
+            <div class="p-8 bg-[#121212] rounded-3xl text-center space-y-4">
+              <i data-lucide="truck" class="mx-auto text-gold w-10 h-10"></i>
+              <h3 class="text-xl font-serif">Drop-off</h3>
+              <p class="text-white/40 text-sm">Freshly grilled selections delivered hot and ready to serve.</p>
+            </div>
+            <div class="p-8 bg-[#121212] rounded-3xl text-center space-y-4">
+              <i data-lucide="flame" class="mx-auto text-gold w-10 h-10"></i>
+              <h3 class="text-xl font-serif">Live Grilling</h3>
+              <p class="text-white/40 text-sm">We bring our portable charcoal grills to your location.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section id="gallery" class="page-section py-32 bg-[#121212]">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16 reveal">
+            <h1 class="text-5xl md:text-7xl font-serif">Our Gallery</h1>
+          </div>
+          <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 reveal">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" class="rounded-2xl w-full" alt="G1">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=800" class="rounded-2xl w-full" alt="G2">
+            <img src="https://images.unsplash.com/photo-1546241072-48010ad28c2c?auto=format&fit=crop&q=80&w=800" class="rounded-2xl w-full" alt="G3">
+            <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&q=80&w=800" class="rounded-2xl w-full" alt="G4">
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="page-section py-32 bg-[#1a1a1a]">
+        <div class="container mx-auto px-6">
+          <div class="max-w-4xl mx-auto text-center space-y-8 reveal">
+            <h1 class="text-5xl md:text-7xl font-serif">A Legacy of Fire</h1>
+            <p class="text-xl text-white/60 font-light leading-relaxed">Founded on the belief that the purest flavors are born from the flame, Flame & Coal has spent over a decade perfecting the art of charcoal grilling.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="page-section py-32 bg-[#121212]">
+        <div class="container mx-auto px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-6xl mx-auto reveal">
+            <div class="space-y-12">
+              <h2 class="text-4xl font-serif">Get in Touch</h2>
+              <div class="space-y-8">
+                <div class="flex gap-6">
+                  <i data-lucide="map-pin" class="text-gold"></i>
+                  <p class="text-white/60">123 Grill Avenue, Smoke City, SC 45678</p>
+                </div>
+                <div class="flex gap-6">
+                  <i data-lucide="phone" class="text-gold"></i>
+                  <p class="text-white/60">+1 (555) 123-4567</p>
+                </div>
+              </div>
+            </div>
+            <div class="bg-[#1a1a1a] p-10 rounded-3xl border border-white/5">
+              <form class="space-y-6">
+                <input type="text" placeholder="Full Name" class="w-full bg-[#121212] border border-white/10 px-4 py-3 focus:outline-none focus:border-gold">
+                <input type="email" placeholder="Email Address" class="w-full bg-[#121212] border border-white/10 px-4 py-3 focus:outline-none focus:border-gold">
+                <textarea rows="5" placeholder="Message" class="w-full bg-[#121212] border border-white/10 px-4 py-3 focus:outline-none focus:border-gold resize-none"></textarea>
+                <button class="w-full bg-gold text-black py-4 uppercase tracking-widest font-bold hover:bg-white transition-all">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking Section -->
+      <section id="booking" class="page-section py-32 bg-[#1a1a1a]">
+        <div class="container mx-auto px-6">
+          <div class="max-w-3xl mx-auto bg-[#121212] p-12 rounded-3xl border border-white/5 reveal">
+            <h2 class="text-4xl font-serif text-center mb-12">Online Booking</h2>
+            <form class="space-y-8">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <input type="date" class="w-full bg-[#1a1a1a] border border-white/10 px-4 py-3 focus:outline-none focus:border-gold">
+                <select class="w-full bg-[#1a1a1a] border border-white/10 px-4 py-3 focus:outline-none focus:border-gold">
+                  <option>2 Guests</option>
+                  <option>4 Guests</option>
+                  <option>6 Guests</option>
+                </select>
+              </div>
+              <button type="button" onclick="alert('Booking feature simulated. In a real app, this would connect to a backend.')" class="w-full bg-gold text-black py-4 uppercase tracking-widest font-bold hover:bg-white transition-all">Confirm Reservation</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white pt-20 pb-10 border-t border-white/5">
+      <div class="container mx-auto px-6 text-center">
+        <h2 class="text-3xl font-serif font-bold tracking-tighter mb-8">
+          <span class="text-gold">FLAME</span>
+          <span class="text-white/40">|</span>
+          <span>COAL</span>
+        </h2>
+        <div class="flex justify-center gap-8 mb-12 text-white/50 uppercase tracking-widest text-xs font-bold">
+          <a href="#" onclick="navigateTo('home')" class="hover:text-gold transition-colors">Home</a>
+          <a href="#" onclick="navigateTo('menu')" class="hover:text-gold transition-colors">Menu</a>
+          <a href="#" onclick="navigateTo('contact')" class="hover:text-gold transition-colors">Contact</a>
+        </div>
+        <p class="text-white/20 text-sm">© 2026 Flame & Coal: Primal Grill. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // Navigation Logic
+      function navigateTo(sectionId) {
+        // Hide all sections
+        document.querySelectorAll('.page-section').forEach(section => {
+          section.classList.remove('active');
+        });
+        
+        // Show target section
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.classList.add('active');
+          window.scrollTo(0, 0);
+        }
+        
+        // Update nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('onclick').includes(sectionId)) {
+            link.classList.add('active');
+          }
+        });
+
+        // Close mobile menu
+        document.getElementById('mobile-menu').classList.add('hidden');
+        document.getElementById('mobile-menu').classList.remove('flex');
+        
+        // Trigger reveal animations
+        reveal();
+      }
+
+      // Mobile Menu Toggle
+      document.getElementById('mobile-toggle').addEventListener('click', () => {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.remove('hidden');
+        menu.classList.add('flex');
+      });
+
+      document.getElementById('mobile-close').addEventListener('click', () => {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.add('hidden');
+        menu.classList.remove('flex');
+      });
+
+      // Header Scroll Effect
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('main-header');
+        if (window.scrollY > 50) {
+          header.classList.add('bg-black/90', 'backdrop-blur-md', 'py-4', 'border-b', 'border-white/10');
+          header.classList.remove('py-6');
+        } else {
+          header.classList.remove('bg-black/90', 'backdrop-blur-md', 'py-4', 'border-b', 'border-white/10');
+          header.classList.add('py-6');
+        }
+        reveal();
+      });
+
+      // Reveal Animations on Scroll
+      function reveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach(el => {
+          const windowHeight = window.innerHeight;
+          const elementTop = el.getBoundingClientRect().top;
+          const elementVisible = 150;
+          if (elementTop < windowHeight - elementVisible) {
+            el.classList.add('active');
+          }
+        });
+      }
+
+      // Initial reveal call
+      reveal();
+    </script>
+  </body>
+</html>
+
